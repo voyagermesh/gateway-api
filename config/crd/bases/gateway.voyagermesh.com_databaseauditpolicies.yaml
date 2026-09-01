@@ -55,9 +55,27 @@ spec:
                       required:
                       - path
                       type: object
+                    otlp:
+                      properties:
+                        host:
+                          minLength: 1
+                          type: string
+                        logName:
+                          default: kubedb-dam-audit
+                          type: string
+                        port:
+                          default: 4317
+                          format: int32
+                          maximum: 65535
+                          minimum: 1
+                          type: integer
+                      required:
+                      - host
+                      type: object
                     type:
                       enum:
                       - File
+                      - OTLP
                       type: string
                   required:
                   - type
@@ -65,6 +83,8 @@ spec:
                   x-kubernetes-validations:
                   - message: file is required when type is File
                     rule: self.type != 'File' || has(self.file)
+                  - message: otlp is required when type is OTLP
+                    rule: self.type != 'OTLP' || has(self.otlp)
                 maxItems: 8
                 minItems: 1
                 type: array
