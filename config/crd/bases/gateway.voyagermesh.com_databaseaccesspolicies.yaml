@@ -47,6 +47,7 @@ spec:
                       - LOG
                       - ALERT
                       - DENY
+                      - ALLOW
                       type: string
                     description:
                       type: string
@@ -83,6 +84,11 @@ spec:
                 minItems: 1
                 type: array
                 x-kubernetes-list-type: atomic
+                x-kubernetes-validations:
+                - message: 'at least one ALLOW rule is required: rules are an allowlist,
+                    so without one this policy permits nothing and every statement
+                    is denied'
+                  rule: self.exists(r, r.action == 'ALLOW')
               simulationMode:
                 type: boolean
               targetRefs:
