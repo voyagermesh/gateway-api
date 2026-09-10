@@ -46,6 +46,7 @@ spec:
                       items:
                         type: string
                       maxItems: 16
+                      minItems: 1
                       type: array
                     columns:
                       items:
@@ -81,6 +82,7 @@ spec:
                       - HASH
                       type: string
                   required:
+                  - catalogs
                   - columns
                   - id
                   - type
