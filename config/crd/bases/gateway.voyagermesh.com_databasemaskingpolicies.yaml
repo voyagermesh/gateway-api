@@ -42,6 +42,11 @@ spec:
               maskingRules:
                 items:
                   properties:
+                    catalogs:
+                      items:
+                        type: string
+                      maxItems: 16
+                      type: array
                     columns:
                       items:
                         type: string
@@ -64,6 +69,11 @@ spec:
                       format: int32
                       maximum: 64
                       type: integer
+                    tables:
+                      items:
+                        type: string
+                      maxItems: 64
+                      type: array
                     type:
                       enum:
                       - FULL
