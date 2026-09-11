@@ -35,79 +35,86 @@ spec:
             type: object
           spec:
             properties:
-              dlpMaxHitsPerPattern:
-                format: int32
-                maximum: 65535
-                type: integer
-              maskingRules:
+              catalogs:
                 items:
                   properties:
-                    catalogs:
-                      items:
-                        type: string
-                      maxItems: 16
-                      minItems: 1
-                      type: array
-                    columns:
-                      items:
-                        type: string
-                      maxItems: 64
-                      minItems: 1
-                      type: array
-                    exemptRoles:
-                      items:
-                        type: string
-                      maxItems: 32
-                      type: array
-                    id:
-                      maxLength: 253
-                      minLength: 1
-                      type: string
-                    maskChar:
-                      maxLength: 1
-                      type: string
-                    showLast:
+                    dlpMaxHitsPerPattern:
                       format: int32
-                      maximum: 64
                       type: integer
-                    tables:
+                    maskingRules:
                       items:
-                        type: string
-                      maxItems: 64
+                        properties:
+                          columns:
+                            items:
+                              type: string
+                            maxItems: 64
+                            minItems: 1
+                            type: array
+                          exemptRoles:
+                            items:
+                              type: string
+                            maxItems: 32
+                            type: array
+                          id:
+                            maxLength: 253
+                            minLength: 1
+                            type: string
+                          maskChar:
+                            maxLength: 1
+                            type: string
+                          showLast:
+                            format: int32
+                            maximum: 64
+                            type: integer
+                          tables:
+                            items:
+                              type: string
+                            maxItems: 64
+                            type: array
+                          type:
+                            enum:
+                            - FULL
+                            - PARTIAL
+                            - HASH
+                            type: string
+                        required:
+                        - columns
+                        - id
+                        - type
+                        type: object
                       type: array
-                    type:
-                      enum:
-                      - FULL
-                      - PARTIAL
-                      - HASH
-                      type: string
-                  required:
-                  - catalogs
-                  - columns
-                  - id
-                  - type
-                  type: object
-                  x-kubernetes-validations:
-                  - message: showLast is required when type is PARTIAL
-                    rule: self.type != 'PARTIAL' || has(self.showLast)
-                maxItems: 64
-                type: array
-              piiPatterns:
-                items:
-                  properties:
+                      x-kubernetes-list-map-keys:
+                      - id
+                      x-kubernetes-list-type: map
                     name:
-                      maxLength: 63
                       minLength: 1
                       type: string
-                    regex:
-                      minLength: 1
-                      type: string
+                    piiPatterns:
+                      items:
+                        properties:
+                          name:
+                            maxLength: 63
+                            minLength: 1
+                            type: string
+                          regex:
+                            minLength: 1
+                            type: string
+                        required:
+                        - name
+                        - regex
+                        type: object
+                      type: array
+                      x-kubernetes-list-map-keys:
+                      - name
+                      x-kubernetes-list-type: map
                   required:
                   - name
-                  - regex
                   type: object
-                maxItems: 32
+                minItems: 1
                 type: array
+                x-kubernetes-list-map-keys:
+                - name
+                x-kubernetes-list-type: map
               targetRefs:
                 items:
                   properties:
@@ -138,6 +145,7 @@ spec:
                 minItems: 1
                 type: array
             required:
+            - catalogs
             - targetRefs
             type: object
           status:
